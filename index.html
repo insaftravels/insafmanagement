@@ -286,8 +286,19 @@
     .scroll-hint{display:none!important}
     .tbl-scroll{overflow:visible!important}
     .po-page{box-shadow:none;margin:0;max-width:100%;padding:0}
-    @page half{size:A5;margin:12mm}
-    .po-page.half{page:half}
+    @page half{size:A5;margin:8mm}
+    .po-page.half{page:half;break-inside:avoid;page-break-inside:avoid}
+    /* half (A5) মেমো/রসিদ এক পেজে রাখতে প্রিন্টে compact */
+    .po-page.half .rc-head{padding-bottom:6px;margin-bottom:4px}
+    .po-page.half .rc-head img{width:44px;height:44px;margin-bottom:3px}
+    .po-page.half .rc-head .biz h1{font-size:19px}
+    .po-page.half .rc-title{padding:5px;margin:8px 0;font-size:14px}
+    .po-page.half .rc-meta{margin-bottom:6px}
+    .po-page.half .rc-row3{padding:4px 0;font-size:12.5px;break-inside:avoid}
+    .po-page.half .rc-amount{padding:8px;margin:8px 0;break-inside:avoid}
+    .po-page.half .rc-amount .n{font-size:23px}
+    .po-page.half .rc-foot{margin-top:12px!important;padding-top:8px;break-inside:avoid}
+    .po-page.half .rc-sign .ln{width:120px}
     @page{margin:14mm}
   }
 </style>
