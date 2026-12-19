@@ -97,6 +97,13 @@
   .btn.ghost{background:#fff;color:var(--navy);border:1.5px solid var(--line);margin-top:8px}
   .btn.sm{padding:9px;font-size:13px;margin-top:8px}
   .search{margin-bottom:10px}
+  .month-row{display:grid;grid-template-columns:1fr auto;gap:8px;margin-bottom:10px}
+  .month-row input{margin:0}
+  .month-row button{border:1.5px solid var(--line);background:#fff;color:var(--navy);border-radius:10px;padding:0 14px;font-family:inherit;font-size:13.5px;font-weight:700;cursor:pointer;white-space:nowrap}
+  .month-row button:active{background:#eef2f8}
+  .month-total{display:flex;justify-content:space-between;align-items:center;background:#fdf0ec;border:1px solid #f3c6c2;border-radius:12px;padding:11px 13px;margin-bottom:10px}
+  .month-total .l{font-size:13px;color:var(--muted);font-weight:600}
+  .month-total .n{font-size:18px;font-weight:700;color:var(--red)}
   .item{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 13px;margin-bottom:9px;box-shadow:var(--shadow)}
   .item .top{display:flex;justify-content:space-between;align-items:flex-start;gap:8px}
   .item .nm{font-weight:600;font-size:15px}
@@ -650,7 +657,13 @@
       <button class="btn" id="eSubmit" onclick="addExpense()">+ খরচ যোগ করুন</button>
     </div>
     <div class="sec-head">খরচের তালিকা (<span id="eCount">0</span>)</div>
+    <div class="month-row">
+      <input type="month" id="eMonth" onchange="SHOW.e=5;renderExpenses()">
+      <button type="button" onclick="clearExpenseMonth()">সব মাস</button>
+    </div>
+    <div class="month-total"><span class="l" id="eMonthLbl">এই মাসের মোট খরচ</span><span class="n" id="eMonthTotal">TK 0</span></div>
     <input class="search" id="eSearch" placeholder="🔍 খরচ নম্বর খুঁজুন (১০১)" inputmode="numeric" oninput="SHOW.e=5;renderExpenses()">
+    <button class="btn sec sm" style="margin:0 0 10px" onclick="printExpenses()">🧾 এই মাসের খরচ হিসাব প্রিন্ট</button>
     <div id="expenseList"></div>
   </section>
 
@@ -1081,10 +1094,18 @@ function renderPayments(){
   }).join('')+moreBtn('p',list.length):`<div class="empty"><span class="ic">💵</span>কোনো পেমেন্ট নেই</div>`;
 }
 
+const BN_MONTHS=['জানুয়ারি','ফেব্রুয়ারি','মার্চ','এপ্রিল','মে','জুন','জুলাই','আগস্ট','সেপ্টেম্বর','অক্টোবর','নভেম্বর','ডিসেম্বর'];
+function expenseMonth(){const el=$('eMonth');return el?(el.value||''):'';}
+function expenseMonthLabel(m){if(!m)return'সব মাসের';const[y,mo]=m.split('-');return BN_MONTHS[+mo-1]+' '+toBn(y);}
+function filteredExpenses(){const m=expenseMonth();return DB.expenses.filter(e=>!m||String(e.date||'').slice(0,7)===m);}
+function clearExpenseMonth(){$('eMonth').value='';SHOW.e=5;renderExpenses();}
 function renderExpenses(){
-  $('eCount').textContent=DB.expenses.length;
+  const monthList=filteredExpenses();
+  $('eCount').textContent=monthList.length;
+  $('eMonthLbl').textContent=expenseMonthLabel(expenseMonth())+' মোট খরচ';
+  $('eMonthTotal').textContent=fmt(monthList.reduce((sum,e)=>sum+ +e.amount,0));
   const q=toEn(($('eSearch').value||'')).replace(/[^0-9]/g,'');
-  const list=[...DB.expenses].sort(byNewest).filter(e=>(e.no||'').includes(q));
+  const list=[...monthList].sort(byNewest).filter(e=>(e.no||'').includes(q));
   $('expenseList').innerHTML=list.length?list.slice(0,SHOW.e).map(e=>`
     <div class="item"><div class="top">
       <div><div class="nm">${esc(e.category)} <span style="color:var(--orange);font-size:12px">#${noBn(e.no||'')}</span></div>
@@ -1093,7 +1114,7 @@ function renderExpenses(){
       <button class="act pr" onclick="printExpense('${e.id}')">মেমো</button>
       <button class="act ed" onclick="editExpense('${e.id}')">এডিট</button>
       <button class="act del" onclick="delExpense('${e.id}')">মুছুন</button></div>
-      </div></div>`).join('')+moreBtn('e',list.length):`<div class="empty"><span class="ic">🧾</span>কোনো খরচ নেই</div>`;
+      </div></div>`).join('')+moreBtn('e',list.length):`<div class="empty"><span class="ic">🧾</span>${expenseMonth()?'এই মাসে কোনো খরচ নেই':'কোনো খরচ নেই'}</div>`;
 }
 
 function pkgBookings(k){return DB.bookings.filter(b=>b.pkg===k.name&&b.type===k.cat);}
@@ -1370,6 +1391,7 @@ async function addExpense(){
   if(!amount||!date)return toast('পরিমাণ ও তারিখ দিন');
   if(!validAmt(amount,'খরচের পরিমাণ'))return;
   const rec={category:$('eCat').value,amount:+amount,date,note:$('eNote').value.trim()};
+  if($('eMonth'))$('eMonth').value=String(date).slice(0,7);
   const _b=lockBtn('eSubmit'); if(!_b)return;
   try{
     if(editExpenseId){
@@ -1947,9 +1969,10 @@ function printBookings(){
     <tr><th colspan="4">মোট</th><th class="r">${fmt(sales)}</th><th class="r">${fmt(cost)}</th><th class="r green">${fmt(profit)}</th><th class="r orange">${fmt(tdue)}</th></tr></table></div>`,'a4');
 }
 function printExpenses(){
-  const list=[...DB.expenses].sort((a,b)=>b.date.localeCompare(a.date)),total=list.reduce((s,e)=>s+ +e.amount,0);
+  const m=expenseMonth();
+  const list=[...filteredExpenses()].sort((a,b)=>String(b.date||'').localeCompare(String(a.date||''))),total=list.reduce((s,e)=>s+ +e.amount,0);
   printShell('খরচ হিসাব',`
-    <h3>অফিস খরচ (${list.length})</h3>
+    <h3>${expenseMonthLabel(m)} অফিস খরচ (${toBn(list.length)})</h3>
     <table><tr><th>তারিখ</th><th>ধরন</th><th>নোট</th><th class="r">পরিমাণ</th></tr>
     ${list.map(e=>`<tr><td>${dateBn(e.date)}</td><td>${esc(e.category)}</td><td>${esc(e.note)||'—'}</td><td class="r red">${fmt(e.amount)}</td></tr>`).join('')}
     <tr><th colspan="3">মোট খরচ</th><th class="r red">${fmt(total)}</th></tr></table>`,'a4');
@@ -2167,7 +2190,7 @@ if($('loginLogo'))$('loginLogo').src=BIZ.logo;
 if($('splashLogo'))$('splashLogo').src=BIZ.logo;
 setTimeout(()=>{const sp=$('splashScreen');if(sp){sp.classList.add('hide');setTimeout(()=>sp.remove(),400);}},4000);
 buildDrawer();
-$('bDate').value=today();$('pDate').value=today();$('eDate').value=today();
+$('bDate').value=today();$('pDate').value=today();$('eDate').value=today();if($('eMonth'))$('eMonth').value=today().slice(0,7);
 if($('stDate'))$('stDate').value=today();
 if($('lgDate'))$('lgDate').value=today();
 buildPaxRows([]);
