@@ -75,6 +75,8 @@
   .stat.sbill{background:linear-gradient(135deg,#6a5acd,#8674e0)}
   .stat.spay{background:linear-gradient(135deg,#8a5a2b,#a9763c)}
   .stat.dark{background:linear-gradient(135deg,#2f3744,#525d70)}
+  .stat.gross{background:linear-gradient(135deg,#35b57f,#63d19a)}
+  .stat.net{background:linear-gradient(135deg,#0e7c5a,#12a074)}
   .warn-note{display:none;background:#fdeceb;border:1px solid #f5b5b0;color:#b23b34;border-radius:10px;padding:10px 12px;font-size:13px;font-weight:600;margin:2px 0 12px}
   .net-card{display:flex;justify-content:space-between;align-items:center;background:#eef7f2;border:1px solid #cdeadd;border-radius:14px;padding:13px 15px;margin-bottom:12px}
   .net-card .l{font-size:13px;color:var(--muted);font-weight:500}
@@ -419,7 +421,8 @@
       <div class="stat" id="dCashCard"><div class="lbl">💰 ক্যাশ পজিশন</div><div class="val" id="dCash">0</div></div>
     </div>
     <div class="stat-grid">
-      <div class="stat" id="dNetCard" style="grid-column:1 / -1;text-align:center"><div class="lbl" id="dNetLbl">নেট প্রফিট</div><div class="val" id="dNet">0</div></div>
+      <div class="stat gross" id="dGrossCard"><div class="lbl" id="dGrossLbl">খরচের আগের প্রফিট</div><div class="val" id="dGross">0</div></div>
+      <div class="stat net" id="dNetCard"><div class="lbl" id="dNetLbl">নেট প্রফিট</div><div class="val" id="dNet">0</div></div>
     </div>
     <div class="warn-note" id="costWarn"></div>
     <div class="sec-head">সর্বশেষ বিক্রয়</div>
@@ -990,7 +993,8 @@ function renderDashboard(){
   const custBal=DB.bookings.reduce((s,b)=>s+bnet(b),0)-DB.payments.reduce((s,p)=>s+ +p.amount,0);   // কাস্টমার বাকি (পাব) — সব সময়ের হিসাব, পিরিয়ড দিয়ে প্রভাবিত হয় না
   const sBal=sBill-sPay;                // সাপ্লায়ার ব্যালেন্স (>0 = আমরা বাকি)
   const cash=DB.payments.reduce((s,p)=>s+ +p.amount,0)-DB.supplierPayments.reduce((s,x)=>s+ +x.amount,0)-DB.expenses.reduce((s,e)=>s+ +e.amount,0);   // হাতে থাকা ক্যাশ — সব সময়ের হিসাব, পিরিয়ড দিয়ে প্রভাবিত হয় না
-  const net=sales-sBill-expense;        // আসল নেট প্রফিট
+  const gross=sales-sBill;              // খরচের আগের প্রফিট
+  const net=gross-expense;              // আসল নেট প্রফিট (আগের মতোই: বিক্রয় − সাপ্লায়ার বিল − অফিস খরচ)
   $('dSales').textContent=fmtNo(sales);
   $('dCollect').textContent=fmtNo(collect);
   $('dCustBal').textContent=fmtNo(custBal);
@@ -1002,9 +1006,12 @@ function renderDashboard(){
   $('dExpense').textContent=fmtNo(expense);
   $('dCash').textContent=fmtNo(cash);
   $('dCashCard').style.background=cash<0?gNeg:gPos;   // ঘাটতি = লাল
+  $('dGross').textContent=fmtNo(gross);
+  $('dGrossLbl').textContent=gross<0?'খরচের আগের লস':'খরচের আগের প্রফিট';
+  $('dGrossCard').style.background=gross<0?gNeg:'';
   $('dNet').textContent=fmtNo(net);
   $('dNetLbl').textContent=net<0?'নেট লস':'নেট প্রফিট';
-  $('dNetCard').style.background=net<0?gNeg:gPos;
+  $('dNetCard').style.background=net<0?gNeg:'';
   // কস্ট বসানো বাকি — সতর্কতা (শুধু আনুমানিক প্রফিটের জন্য, ড্যাশবোর্ড হিসাবে প্রভাব নেই)
   const pend=bks.filter(b=>!(+b.cost)).length;
   const cw=$('costWarn');
