@@ -728,6 +728,7 @@
 
     <div class="lg-sec"><span class="bar"></span><span class="tt">পার্টি তালিকা</span><span class="cnt" id="lgPartyCount">0</span></div>
     <div id="lgPartyList"></div>
+    <div id="lgOrphanList"></div>
 
     <div class="lg-sec"><span class="bar"></span><span class="tt">সব লেনদেন</span><span class="cnt" id="lgTxnCount">0</span></div>
     <div id="lgTxnList"></div>
@@ -901,7 +902,9 @@ const supp=id=>DB.suppliers.find(s=>s.id===id)||{name:'—',mobile:''};
 const suppBillTotal=sid=>DB.supplierBills.filter(x=>x.supplierId===sid).reduce((s,x)=>s+ +x.amount,0);
 const suppPayTotal=sid=>DB.supplierPayments.filter(x=>x.supplierId===sid).reduce((s,x)=>s+ +x.amount,0);
 // অফিস পারসোনাল খাতা হেল্পার (loan=ধার নিলাম, repay=ফেরত দিলাম)
-const lparty=id=>DB.ledgerParties.find(p=>p.id===id)||{name:'—'};
+const lparty=id=>DB.ledgerParties.find(p=>p.id===id)||{name:'মুছে ফেলা পার্টি'};
+const lgTxnName=t=>{const p=DB.ledgerParties.find(x=>x.id===t.partyId);return p?p.name:(t.partyName||'মুছে ফেলা পার্টি');};
+function lgRecoveredName(pid){const nos=DB.ledgerTxns.filter(t=>t.partyId===pid&&t.no).map(t=>t.no);for(const l of DB.activityLog){const lab=l.label||'';for(const no of nos){if(lab.startsWith(no+' · ')){const rest=lab.slice(no.length+3);const m=rest.split(' · ধার ')[0].split(' · ফেরত ')[0];if(m&&m!=='—')return m;}}}const del=DB.activityLog.filter(l=>l.action==='delete'&&l.entity==='খাতা পার্টি'&&l.label);return del.length===1?del[0].label:'';}
 const lLoan=pid=>DB.ledgerTxns.filter(t=>t.partyId===pid&&t.type==='loan').reduce((s,t)=>s+ +t.amount,0);
 const lRepay=pid=>DB.ledgerTxns.filter(t=>t.partyId===pid&&t.type==='repay').reduce((s,t)=>s+ +t.amount,0);
 // ডায়নামিক কার্ড রঙ — ধনাত্মক সবুজ, ঋণাত্মক/বাকি লাল
@@ -1654,7 +1657,7 @@ function renderLedger(){
   if($('lgDueLabel'))$('lgDueLabel').textContent=net<0?'অফিস পাবে — অতিরিক্ত ফেরত':'অফিস ফেরত দিবে — বর্তমান দেনা';
   $('lgDueTotal').textContent=fmt(Math.abs(net));
   // পার্টি তালিকা — দেনা বেশি যার, আগে
-  const parties=[...DB.ledgerParties].sort((a,b)=>(lLoan(b.id)-lRepay(b.id))-(lLoan(a.id)-lRepay(a.id)));
+  const parties=DB.ledgerParties.filter(p=>!p.deleted).sort((a,b)=>(lLoan(b.id)-lRepay(b.id))-(lLoan(a.id)-lRepay(a.id)));
   $('lgPartyCount').textContent=parties.length;
   $('lgPartyList').innerHTML=parties.length?parties.slice(0,SHOW.lp).map(p=>{
     const lo=lLoan(p.id),re=lRepay(p.id),due=lo-re,n=DB.ledgerTxns.filter(t=>t.partyId===p.id).length;
@@ -1669,6 +1672,8 @@ function renderLedger(){
       <div class="bal ${balClass}"><div class="lab">${balLab}</div><div class="num">${balNum}</div></div>
       </div></div>`;
   }).join('')+moreBtn('lp',parties.length):`<div class="empty"><span class="ic">📒</span>কোনো পার্টি নেই</div>`;
+  const orphanIds=[...new Set(DB.ledgerTxns.map(t=>t.partyId).filter(pid=>{const p=DB.ledgerParties.find(x=>x.id===pid);return !p||p.deleted;}))];
+  if($('lgOrphanList'))$('lgOrphanList').innerHTML=orphanIds.map(pid=>{const p=DB.ledgerParties.find(x=>x.id===pid);const n=DB.ledgerTxns.filter(t=>t.partyId===pid).length;const guess=p?p.name:lgRecoveredName(pid);return `<div class="lg-pcard" style="border:1px solid var(--orange,#e67e22)"><div class="nm">⚠️ ${esc(guess||'মুছে ফেলা পার্টি')}</div><div class="meta">${toBn(n)}টি লেনদেনের পার্টি মুছে গেছে</div><button class="btn" onclick="restoreLgParty('${pid}')">পার্টি ফেরত আনুন</button></div>`;}).join('');
   // সব লেনদেন — শুধু হিস্টরি, এডিট/মুছুন নেই
   const txns=[...DB.ledgerTxns].sort(byNewest);
   $('lgTxnCount').textContent=txns.length;
@@ -1676,7 +1681,7 @@ function renderLedger(){
     const isLoan=t.type==='loan';
     return `<div class="lg-txn">
       <div class="lg-tic ${isLoan?'in':'out'}">${isLoan?'⬇️':'⬆️'}</div>
-      <div style="flex:1;min-width:0"><div class="nm">${esc(lparty(t.partyId).name)} <span style="font-size:11px;color:${isLoan?'#6a3df5':'var(--green)'}">#${noBn(t.no||'')}</span></div>
+      <div style="flex:1;min-width:0"><div class="nm">${esc(lgTxnName(t))} <span style="font-size:11px;color:${isLoan?'#6a3df5':'var(--green)'}">#${noBn(t.no||'')}</span></div>
       <div class="meta">${dateBn(t.date)}${t.note?' · '+esc(t.note):''}</div></div>
       <div class="amt ${isLoan?'in':'out'}">${isLoan?'+ ':'− '}${fmt(t.amount)}</div>
       </div>`;
@@ -1743,12 +1748,12 @@ async function saveLgTxn(){
   try{
     if(editLgTxnId){
       const _eno=(DB.ledgerTxns.find(x=>x.id===editLgTxnId)||{}).no;
-      await fdb.collection('ledgerTxns').doc(editLgTxnId).update({partyId,type,amount:+amount,date,note});
+      await fdb.collection('ledgerTxns').doc(editLgTxnId).update({partyId,partyName:lparty(partyId).name,type,amount:+amount,date,note});
       toast('✅ লেনদেন আপডেট হয়েছে');
       logAct('edit','খাতা লেনদেন',(_eno?_eno+' · ':'')+lparty(partyId).name+' · '+(type==='loan'?'ধার ':'ফেরত ')+fmt(+amount));
     }else{
       const no=await nextNo('lgseq','L-',100);
-      await fdb.collection('ledgerTxns').add({no,partyId,type,amount:+amount,date,note});
+      await fdb.collection('ledgerTxns').add({no,partyId,partyName:lparty(partyId).name,type,amount:+amount,date,note});
       toast(type==='loan'?'✅ ধার যোগ হয়েছে':'✅ ফেরত যোগ হয়েছে');
       logAct('add','খাতা লেনদেন',no+' · '+lparty(partyId).name+' · '+(type==='loan'?'ধার ':'ফেরত ')+fmt(+amount));
     }
@@ -1795,13 +1800,22 @@ function editLgParty(id){
 function cancelEditLgParty(){editLgPartyId=null;$('lgPName').value='';$('lgPNote').value='';$('lgPEdbar').classList.remove('show');$('lgPSubmit').textContent='+ পার্টি যোগ করুন';}
 function delLgParty(id){
   const _nm=lparty(id).name;
-  hardDelete(_nm,async()=>{
-  try{const batch=fdb.batch();
-    batch.delete(fdb.collection('ledgerParties').doc(id));
-    DB.ledgerTxns.filter(t=>t.partyId===id).forEach(t=>batch.delete(fdb.collection('ledgerTxns').doc(t.id)));
-    await batch.commit();logAct('delete','খাতা পার্টি',_nm);toast('✅ পার্টি মুছে ফেলা হয়েছে');
+  hardDelete(_nm+' (লেনদেন থেকে যাবে)',async()=>{
+  try{await fdb.collection('ledgerParties').doc(id).update({deleted:true,deletedAt:Date.now()});
+    logAct('delete','খাতা পার্টি',_nm);toast('✅ পার্টি মুছে ফেলা হয়েছে — লেনদেন রয়ে গেছে');
   }catch(e){console.error(e);toast('❌ মুছতে ব্যর্থ');}
 });}
+async function restoreLgParty(pid){
+  const p=DB.ledgerParties.find(x=>x.id===pid);
+  try{
+    if(p){await fdb.collection('ledgerParties').doc(pid).update({deleted:false});logAct('add','খাতা পার্টি',p.name+' (ফেরত আনা)');toast('✅ পার্টি ফেরত আনা হয়েছে');return;}
+    const guess=lgRecoveredName(pid);
+    const name=prompt('পার্টির নাম লিখুন (লেনদেনগুলো এই পার্টির সাথে যুক্ত হবে):',guess||'');
+    if(!name||!name.trim())return toast('❌ বাতিল — নাম দেওয়া হয়নি');
+    await fdb.collection('ledgerParties').doc(pid).set({name:name.trim(),note:'ফেরত আনা হয়েছে'});
+    logAct('add','খাতা পার্টি',name.trim()+' (ফেরত আনা)');toast('✅ পার্টি ফেরত আনা হয়েছে');
+  }catch(e){console.error(e);toast('❌ ফেরত আনতে ব্যর্থ');}
+}
 function printLedgerParty(id){
   const p=lparty(id);if(!p||!p.name)return;
   const all=DB.ledgerTxns.filter(t=>t.partyId===id).sort((a,b)=>(a.date||'').localeCompare(b.date||''));
