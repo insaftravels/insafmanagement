@@ -1452,6 +1452,7 @@ function suppTxnRow(t,isBill){
     <div class="meta">${dateBn(t.date)}${ref?' · '+esc(ref):''}${t.note?' · '+esc(t.note):''}</div>
     <span class="badge ${isBill?'ticket':'paid'}">${isBill?'বিল':'পেমেন্ট'}</span></div>
     <div class="acts"><div class="amt" style="color:${isBill?'var(--red)':'var(--green)'};text-align:center">${fmt(t.amount)}</div>
+    <button class="act pr" onclick="${isBill?'printSuppBill':'printSuppPayment'}('${t.id}')">মেমো</button>
     <button class="act ed" onclick="editSuppTxn('${kind}','${t.id}')">এডিট</button>
     <button class="act del" onclick="delSuppTxn('${kind}','${t.id}')">মুছুন</button></div>
     </div></div>`;
@@ -1620,7 +1621,7 @@ function renderSupplierDetailPage(){
       <div class="lg-tic ${isBill?'in':'out'}">${isBill?'⬇️':'⬆️'}</div>
       <div style="flex:1;min-width:0"><div class="nm">${esc(ref)} <span style="font-size:11px;color:${isBill?'var(--orange)':'var(--green)'}">#${noBn(t.no||'')}</span></div>
       <div class="meta">${dateBn(t.date)}${t.note?' · '+esc(t.note):''}</div>
-      <div class="mini2"><button onclick="editSuppTxn('${kind}','${t.id}')">এডিট</button><button onclick="delSuppTxn('${kind}','${t.id}')">মুছুন</button></div></div>
+      <div class="mini2"><button onclick="${isBill?'printSuppBill':'printSuppPayment'}('${t.id}')">মেমো</button><button onclick="editSuppTxn('${kind}','${t.id}')">এডিট</button><button onclick="delSuppTxn('${kind}','${t.id}')">মুছুন</button></div></div>
       <div class="amt ${isBill?'in':'out'}">${isBill?'+ ':'− '}${fmt(t.amount)}</div>
       </div>`;
   };
@@ -2015,6 +2016,38 @@ function printCustomer(id){
       <div><div class="l">মোট জমা</div><div class="v green">${fmt(totPaid)}</div></div>
       <div><div class="l">${du<0?'অগ্রিম':'মোট বাকি'}</div><div class="v ${du<0?'green':'orange'}">${fmt(Math.abs(du))}</div></div>
     </div>`,'a4');
+}
+
+function printSuppBill(id){
+  const t=DB.supplierBills.find(x=>x.id===id);if(!t)return;
+  const s=supp(t.supplierId),totBill=suppBillTotal(t.supplierId),totPay=suppPayTotal(t.supplierId),bal=totBill-totPay;
+  const bk=t.bookingId?book(t.bookingId):null;
+  printShell('সাপ্লায়ার বিল মেমো',`
+    <div class="rc-meta"><span>বিল নং: #${noBn(t.no||('SB-'+t.id.slice(-4)))}</span><span>তারিখ: ${dateBn(t.date)}</span></div>
+    <div class="rc-row3"><span class="k">সাপ্লায়ার</span><span class="v">${esc(s.name)}</span><span class="en">Supplier</span></div>
+    <div class="rc-row3"><span class="k">মোবাইল</span><span class="v">${esc(s.mobile)||'—'}</span><span class="en">Mobile</span></div>
+    <div class="rc-row3"><span class="k">খাত</span><span class="v">${bk&&bk.no?('বুকিং #'+esc(bk.no)+(bk.type?' · '+esc(bk.type):'')):'সাপ্লায়ার নামে'}</span><span class="en">Account</span></div>
+    <div class="rc-row3"><span class="k">বিবরণ / নোট</span><span class="v">${esc(t.note)||'—'}</span><span class="en">Description</span></div>
+    <div class="rc-amount" style="background:#fdf3e7;border-color:#f5ddba"><div class="l">বিলের পরিমাণ</div><div class="n" style="color:var(--orange)">${fmt(t.amount)}</div></div>
+    <div class="rc-row3"><span class="k">মোট বিল</span><span class="v">${fmt(totBill)}</span><span class="en">Total Bill</span></div>
+    <div class="rc-row3"><span class="k">মোট পেমেন্ট</span><span class="v green">${fmt(totPay)}</span><span class="en">Total Paid</span></div>
+    <div class="rc-row3"><span class="k">${bal<0?'অগ্রিম':'বর্তমান বাকি'}</span><span class="v ${bal<0?'green':'orange'}">${fmt(Math.abs(bal))}</span><span class="en">${bal<0?'Advance':'Due'}</span></div>
+    <div class="rc-foot" style="border:0;margin-top:18px"><div class="rc-sign"><div class="ln"></div>সাপ্লায়ার স্বাক্ষর</div><div class="rc-sign"><div class="ln"></div>কর্তৃপক্ষ</div></div>`,'half');
+}
+function printSuppPayment(id){
+  const t=DB.supplierPayments.find(x=>x.id===id);if(!t)return;
+  const s=supp(t.supplierId),totBill=suppBillTotal(t.supplierId),totPay=suppPayTotal(t.supplierId),bal=totBill-totPay;
+  printShell('সাপ্লায়ার পেমেন্ট মেমো',`
+    <div class="rc-meta"><span>পেমেন্ট নং: #${noBn(t.no||('SP-'+t.id.slice(-4)))}</span><span>তারিখ: ${dateBn(t.date)}</span></div>
+    <div class="rc-row3"><span class="k">সাপ্লায়ার</span><span class="v">${esc(s.name)}</span><span class="en">Supplier</span></div>
+    <div class="rc-row3"><span class="k">মোবাইল</span><span class="v">${esc(s.mobile)||'—'}</span><span class="en">Mobile</span></div>
+    <div class="rc-row3"><span class="k">পেমেন্ট মেথড</span><span class="v">${esc(t.method)||'—'}</span><span class="en">Payment Method</span></div>
+    <div class="rc-row3"><span class="k">নোট</span><span class="v">${esc(t.note)||'—'}</span><span class="en">Note</span></div>
+    <div class="rc-amount"><div class="l">পরিশোধিত টাকা</div><div class="n">${fmt(t.amount)}</div></div>
+    <div class="rc-row3"><span class="k">মোট বিল</span><span class="v">${fmt(totBill)}</span><span class="en">Total Bill</span></div>
+    <div class="rc-row3"><span class="k">মোট পেমেন্ট</span><span class="v green">${fmt(totPay)}</span><span class="en">Total Paid</span></div>
+    <div class="rc-row3"><span class="k">${bal<0?'অগ্রিম':'বর্তমান বাকি'}</span><span class="v ${bal<0?'green':'orange'}">${fmt(Math.abs(bal))}</span><span class="en">${bal<0?'Advance':'Due'}</span></div>
+    <div class="rc-foot" style="border:0;margin-top:18px"><div class="rc-sign"><div class="ln"></div>সাপ্লায়ার স্বাক্ষর</div><div class="rc-sign"><div class="ln"></div>কর্তৃপক্ষ</div></div>`,'half');
 }
 
 function printSupplier(id){
