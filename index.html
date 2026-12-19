@@ -717,13 +717,13 @@
   <section id="ledger" class="page">
     <div class="lg-due">
       <span class="lg-badge">📒 অফিস পারসোনাল খাতা</span>
-      <div class="l" id="lgDueLabel">অফিস ফেরত দিবে — বর্তমান দেনা</div>
+      <div class="l" id="lgDueLabel">অফিস দিবে — বর্তমান দেনা</div>
       <div class="v" id="lgDueTotal">TK 0</div>
-      <div class="ft">ক্যাশ শর্ট হলে নেওয়া ধার, এখনো ফেরত বাকি</div>
+      <div class="ft">অফিস নিলো − অফিস দিলো = বাকি</div>
     </div>
     <div class="lg-two">
-      <div class="lg-mini in"><div class="ic">⬇️</div><div class="l">অফিসের মোট ঋণ</div><div class="v" id="lgLoanTotal">TK 0</div></div>
-      <div class="lg-mini out"><div class="ic">⬆️</div><div class="l">অফিস ফেরত দিলো</div><div class="v" id="lgRepayTotal">TK 0</div></div>
+      <div class="lg-mini in"><div class="ic">⬇️</div><div class="l">অফিস নিলো (মোট)</div><div class="v" id="lgLoanTotal">TK 0</div></div>
+      <div class="lg-mini out"><div class="ic">⬆️</div><div class="l">অফিস দিলো</div><div class="v" id="lgRepayTotal">TK 0</div></div>
     </div>
 
     <div class="lg-sec"><span class="bar"></span><span class="tt">পার্টি তালিকা</span><span class="cnt" id="lgPartyCount">0</span></div>
@@ -752,19 +752,19 @@
       <div class="ft" id="lgpSub"></div>
     </div>
     <div class="lg-two">
-      <div class="lg-mini in"><div class="ic">⬇️</div><div class="l">ধার নিয়েছি</div><div class="v" id="lgpLoan">TK 0</div></div>
-      <div class="lg-mini out"><div class="ic">⬆️</div><div class="l">ফেরত দিয়েছি</div><div class="v" id="lgpRepay">TK 0</div></div>
+      <div class="lg-mini in"><div class="ic">⬇️</div><div class="l">অফিস নিলো</div><div class="v" id="lgpLoan">TK 0</div></div>
+      <div class="lg-mini out"><div class="ic">⬆️</div><div class="l">অফিস দিলো</div><div class="v" id="lgpRepay">TK 0</div></div>
     </div>
     <div class="card" id="lgpDueCard" style="text-align:center;font-weight:700;font-size:15px"></div>
 
     <div class="lg-two" style="margin-top:14px">
-      <button class="btn lg-btn" style="margin-top:0" onclick="openLgTxnForm('loan')">⬇️ অফিস ধার নিলো</button>
-      <button class="btn" style="margin-top:0;background:var(--green)" onclick="openLgTxnForm('repay')">⬆️ অফিস ফেরত দিলো</button>
+      <button class="btn lg-btn" style="margin-top:0" onclick="openLgTxnForm('loan')">⬇️ অফিস নিলো</button>
+      <button class="btn" style="margin-top:0;background:var(--green)" onclick="openLgTxnForm('repay')">⬆️ অফিস দিলো</button>
     </div>
 
     <div class="card" id="lgFormWrap" style="display:none;margin-top:14px">
       <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px">
-        <div style="font-weight:700;color:var(--navy)" id="lgFormTitle">⬇️ অফিস ধার নিলো</div>
+        <div style="font-weight:700;color:var(--navy)" id="lgFormTitle">⬇️ অফিস নিলো</div>
         <button type="button" onclick="closeLgTxnForm()" style="border:none;background:none;color:var(--muted);font-size:13px;cursor:pointer;font-family:inherit">✕ বন্ধ</button>
       </div>
       <input type="hidden" id="lgPartyId">
@@ -775,7 +775,7 @@
       </div>
       <label>নোট</label>
       <input id="lgNote" placeholder="বিস্তারিত (ঐচ্ছিক)">
-      <button class="btn lg-btn" id="lgSubmit" onclick="saveLgTxn()">+ ধার যোগ করুন</button>
+      <button class="btn lg-btn" id="lgSubmit" onclick="saveLgTxn()">+ অফিস নিলো যোগ করুন</button>
     </div>
 
     <div class="lg-sec"><span class="bar"></span><span class="tt">লেনদেনের ইতিহাস</span><span class="cnt" id="lgpTxnCount">0</span></div>
@@ -901,10 +901,10 @@ const custPaid=cid=>DB.payments.filter(p=>p.customerId===cid).reduce((s,p)=>s+ +
 const supp=id=>DB.suppliers.find(s=>s.id===id)||{name:'—',mobile:''};
 const suppBillTotal=sid=>DB.supplierBills.filter(x=>x.supplierId===sid).reduce((s,x)=>s+ +x.amount,0);
 const suppPayTotal=sid=>DB.supplierPayments.filter(x=>x.supplierId===sid).reduce((s,x)=>s+ +x.amount,0);
-// অফিস পারসোনাল খাতা হেল্পার (loan=ধার নিলাম, repay=ফেরত দিলাম)
+// অফিস পারসোনাল খাতা হেল্পার (loan=অফিস নিলো, repay=অফিস দিলো)
 const lparty=id=>DB.ledgerParties.find(p=>p.id===id)||{name:'মুছে ফেলা পার্টি'};
 const lgTxnName=t=>{const p=DB.ledgerParties.find(x=>x.id===t.partyId);return p?p.name:(t.partyName||'মুছে ফেলা পার্টি');};
-function lgRecoveredName(pid){const nos=DB.ledgerTxns.filter(t=>t.partyId===pid&&t.no).map(t=>t.no);for(const l of DB.activityLog){const lab=l.label||'';for(const no of nos){if(lab.startsWith(no+' · ')){const rest=lab.slice(no.length+3);const m=rest.split(' · ধার ')[0].split(' · ফেরত ')[0];if(m&&m!=='—')return m;}}}const del=DB.activityLog.filter(l=>l.action==='delete'&&l.entity==='খাতা পার্টি'&&l.label);return del.length===1?del[0].label:'';}
+function lgRecoveredName(pid){const nos=DB.ledgerTxns.filter(t=>t.partyId===pid&&t.no).map(t=>t.no);for(const l of DB.activityLog){const lab=l.label||'';for(const no of nos){if(lab.startsWith(no+' · ')){const rest=lab.slice(no.length+3);const m=rest.split(' · অফিস নিলো ')[0].split(' · অফিস দিলো ')[0].split(' · ধার ')[0].split(' · ফেরত ')[0];if(m&&m!=='—')return m;}}}const del=DB.activityLog.filter(l=>l.action==='delete'&&l.entity==='খাতা পার্টি'&&l.label);return del.length===1?del[0].label:'';}
 const lLoan=pid=>DB.ledgerTxns.filter(t=>t.partyId===pid&&t.type==='loan').reduce((s,t)=>s+ +t.amount,0);
 const lRepay=pid=>DB.ledgerTxns.filter(t=>t.partyId===pid&&t.type==='repay').reduce((s,t)=>s+ +t.amount,0);
 // ডায়নামিক কার্ড রঙ — ধনাত্মক সবুজ, ঋণাত্মক/বাকি লাল
@@ -1654,7 +1654,7 @@ function renderLedger(){
   $('lgLoanTotal').textContent=fmt(loan);
   $('lgRepayTotal').textContent=fmt(repay);
   const net=loan-repay;
-  if($('lgDueLabel'))$('lgDueLabel').textContent=net<0?'অফিস পাবে — অতিরিক্ত ফেরত':'অফিস ফেরত দিবে — বর্তমান দেনা';
+  if($('lgDueLabel'))$('lgDueLabel').textContent=net<0?'অফিস পাবে':'অফিস দিবে — বর্তমান দেনা';
   $('lgDueTotal').textContent=fmt(Math.abs(net));
   // পার্টি তালিকা — দেনা বেশি যার, আগে
   const parties=DB.ledgerParties.filter(p=>!p.deleted).sort((a,b)=>(lLoan(b.id)-lRepay(b.id))-(lLoan(a.id)-lRepay(a.id)));
@@ -1663,9 +1663,9 @@ function renderLedger(){
     const lo=lLoan(p.id),re=lRepay(p.id),due=lo-re,n=DB.ledgerTxns.filter(t=>t.partyId===p.id).length;
     let balClass,balLab,balNum;
     if(n===0){balClass='zero';balLab='অবস্থা';balNum='—';}
-    else if(due>0){balClass='due';balLab='ফেরত দিবে';balNum=fmt(due);}
+    else if(due>0){balClass='due';balLab=esc(p.name)+' পাবে — অফিস দিবে';balNum=fmt(due);}
     else if(due===0){balClass='clear';balLab='অবস্থা';balNum='পরিশোধিত ✓';}
-    else{balClass='get';balLab='অফিস পাবে';balNum=fmt(-due);}
+    else{balClass='get';balLab=esc(p.name)+' দিবে — অফিস পাবে';balNum=fmt(-due);}
     return `<div class="lg-pcard" onclick="openLgParty('${p.id}')"><div class="ptop">
       <div class="lg-avatar">${esc((p.name||'?').trim().charAt(0))}</div>
       <div><div class="nm">${esc(p.name)}</div></div>
@@ -1682,7 +1682,7 @@ function renderLedger(){
     return `<div class="lg-txn">
       <div class="lg-tic ${isLoan?'in':'out'}">${isLoan?'⬇️':'⬆️'}</div>
       <div style="flex:1;min-width:0"><div class="nm">${esc(lgTxnName(t))} <span style="font-size:11px;color:${isLoan?'#6a3df5':'var(--green)'}">#${noBn(t.no||'')}</span></div>
-      <div class="meta">${dateBn(t.date)}${t.note?' · '+esc(t.note):''}</div></div>
+      <div class="meta">${isLoan?'অফিস নিলো':'অফিস দিলো'} · ${dateBn(t.date)}${t.note?' · '+esc(t.note):''}</div></div>
       <div class="amt ${isLoan?'in':'out'}">${isLoan?'+ ':'− '}${fmt(t.amount)}</div>
       </div>`;
   }).join('')+moreBtn('lt',txns.length):`<div class="empty"><span class="ic">🔄</span>কোনো লেনদেন নেই</div>`;
@@ -1706,8 +1706,8 @@ function renderLgPartyPage(){
   const lo=lLoan(id),re=lRepay(id),due=lo-re;
   $('lgpLoan').textContent=fmt(lo);$('lgpRepay').textContent=fmt(re);
   const dc=$('lgpDueCard');
-  if(due>0)dc.innerHTML=`ফেরত দিবে <span style="color:var(--red)">${fmt(due)}</span>`;
-  else if(due<0)dc.innerHTML=`অফিস পাবে <span style="color:var(--teal)">${fmt(-due)}</span>`;
+  if(due>0)dc.innerHTML=`${esc(p.name)} পাবে — অফিস দিবে <span style="color:var(--red)">${fmt(due)}</span>`;
+  else if(due<0)dc.innerHTML=`${esc(p.name)} দিবে — অফিস পাবে <span style="color:var(--teal)">${fmt(-due)}</span>`;
   else dc.innerHTML=`<span style="color:var(--green)">পরিশোধিত ✓</span>`;
   const txns=DB.ledgerTxns.filter(t=>t.partyId===id).sort(byNewest);
   $('lgpTxnCount').textContent=txns.length;
@@ -1715,7 +1715,7 @@ function renderLgPartyPage(){
     const isLoan=t.type==='loan';
     return `<div class="lg-txn">
       <div class="lg-tic ${isLoan?'in':'out'}">${isLoan?'⬇️':'⬆️'}</div>
-      <div style="flex:1;min-width:0"><div class="nm">${isLoan?'ধার নিলাম':'ফেরত দিলাম'} <span style="font-size:11px;color:${isLoan?'#6a3df5':'var(--green)'}">#${noBn(t.no||'')}</span></div>
+      <div style="flex:1;min-width:0"><div class="nm">${isLoan?'অফিস নিলো':'অফিস দিলো'} <span style="font-size:11px;color:${isLoan?'#6a3df5':'var(--green)'}">#${noBn(t.no||'')}</span></div>
       <div class="meta">${dateBn(t.date)}${t.note?' · '+esc(t.note):''}</div>
       <div class="mini2"><button onclick="editLgTxn('${t.id}')">এডিট</button><button onclick="delLgTxn('${t.id}')">মুছুন</button></div></div>
       <div class="amt ${isLoan?'in':'out'}">${isLoan?'+ ':'− '}${fmt(t.amount)}</div>
@@ -1727,9 +1727,9 @@ function openLgTxnForm(type){
   editLgTxnId=null;
   $('lgPartyId').value=curLgPartyId;
   $('lgType').value=type;
-  $('lgFormTitle').textContent=type==='loan'?'⬇️ অফিস ধার নিলো':'⬆️ অফিস ফেরত দিলো';
+  $('lgFormTitle').textContent=type==='loan'?'⬇️ অফিস নিলো':'⬆️ অফিস দিলো';
   $('lgAmount').value='';$('lgNote').value='';$('lgDate').value=today();
-  $('lgSubmit').textContent=type==='loan'?'+ ধার যোগ করুন':'+ ফেরত যোগ করুন';
+  $('lgSubmit').textContent=type==='loan'?'+ অফিস নিলো যোগ করুন':'+ অফিস দিলো যোগ করুন';
   $('lgFormWrap').style.display='';
   $('lgAmount').focus();
 }
@@ -1750,12 +1750,12 @@ async function saveLgTxn(){
       const _eno=(DB.ledgerTxns.find(x=>x.id===editLgTxnId)||{}).no;
       await fdb.collection('ledgerTxns').doc(editLgTxnId).update({partyId,partyName:lparty(partyId).name,type,amount:+amount,date,note});
       toast('✅ লেনদেন আপডেট হয়েছে');
-      logAct('edit','খাতা লেনদেন',(_eno?_eno+' · ':'')+lparty(partyId).name+' · '+(type==='loan'?'ধার ':'ফেরত ')+fmt(+amount));
+      logAct('edit','খাতা লেনদেন',(_eno?_eno+' · ':'')+lparty(partyId).name+' · '+(type==='loan'?'অফিস নিলো ':'অফিস দিলো ')+fmt(+amount));
     }else{
       const no=await nextNo('lgseq','L-',100);
       await fdb.collection('ledgerTxns').add({no,partyId,partyName:lparty(partyId).name,type,amount:+amount,date,note});
-      toast(type==='loan'?'✅ ধার যোগ হয়েছে':'✅ ফেরত যোগ হয়েছে');
-      logAct('add','খাতা লেনদেন',no+' · '+lparty(partyId).name+' · '+(type==='loan'?'ধার ':'ফেরত ')+fmt(+amount));
+      toast(type==='loan'?'✅ অফিস নিলো যোগ হয়েছে':'✅ অফিস দিলো যোগ হয়েছে');
+      logAct('add','খাতা লেনদেন',no+' · '+lparty(partyId).name+' · '+(type==='loan'?'অফিস নিলো ':'অফিস দিলো ')+fmt(+amount));
     }
     closeLgTxnForm();
   }catch(e){console.error(e);toast('❌ সেভ ব্যর্থ');}
@@ -1777,7 +1777,7 @@ function editLgTxn(id){
 function cancelEditLgTxn(){closeLgTxnForm();}
 function delLgTxn(id){
   const t=DB.ledgerTxns.find(x=>x.id===id)||{};
-  const _lab=(t.no?t.no+' · ':'')+lparty(t.partyId).name+' · '+(t.type==='loan'?'ধার ':'ফেরত ')+fmt(t.amount);
+  const _lab=(t.no?t.no+' · ':'')+lparty(t.partyId).name+' · '+(t.type==='loan'?'অফিস নিলো ':'অফিস দিলো ')+fmt(t.amount);
   hardDelete('লেনদেন',async()=>{try{await fdb.collection('ledgerTxns').doc(id).delete();logAct('delete','খাতা লেনদেন',_lab);toast('✅ লেনদেন মুছে ফেলা হয়েছে');}catch(e){console.error(e);toast('❌ মুছতে ব্যর্থ');}});
 }
 async function addLgParty(){
@@ -1822,17 +1822,17 @@ function printLedgerParty(id){
   let run=0;
   const rows=all.map(t=>{
     const lo=t.type==='loan'?+t.amount:0,re=t.type==='repay'?+t.amount:0;run+=lo-re;
-    return `<tr><td>${dateBn(t.date)}</td><td>${t.type==='loan'?'ধার নিলাম':'ফেরত দিলাম'}${t.note?' · '+esc(t.note):''}</td><td class="r">${lo?fmt(lo):'—'}</td><td class="r green">${re?fmt(re):'—'}</td><td class="r">${fmt(run)}</td></tr>`;
+    return `<tr><td>${dateBn(t.date)}</td><td>${t.type==='loan'?'অফিস নিলো':'অফিস দিলো'}${t.note?' · '+esc(t.note):''}</td><td class="r">${lo?fmt(lo):'—'}</td><td class="r green">${re?fmt(re):'—'}</td><td class="r">${fmt(run)}</td></tr>`;
   }).join('')||'<tr><td colspan="5">কোনো লেনদেন নেই</td></tr>';
   const lo=lLoan(id),re=lRepay(id),due=lo-re;
-  const dueBox=due<0?`<div><div class="l">অফিস পাবে</div><div class="v" style="color:var(--teal)">${fmt(-due)}</div></div>`:`<div><div class="l">ফেরত দিবে</div><div class="v orange">${fmt(Math.max(0,due))}</div></div>`;
+  const dueBox=due<0?`<div><div class="l">${esc(p.name)} দিবে — অফিস পাবে</div><div class="v" style="color:var(--teal)">${fmt(-due)}</div></div>`:`<div><div class="l">${esc(p.name)} পাবে — অফিস দিবে</div><div class="v orange">${fmt(Math.max(0,due))}</div></div>`;
   printShell(p.name+' — খাতা স্টেটমেন্ট',`
     ${p.note?`<div class="rc-row3"><span class="k">নোট</span><span class="v">${esc(p.note)}</span><span class="en">Note</span></div>`:''}
-    <h3>ধার / ফেরত বিবরণ</h3>
-    <table class="tc"><tr><th>তারিখ</th><th>বিবরণ</th><th class="r">ধার</th><th class="r">ফেরত</th><th class="r">দেনা</th></tr>${rows}</table>
+    <h3>অফিস নিলো / অফিস দিলো বিবরণ</h3>
+    <table class="tc"><tr><th>তারিখ</th><th>বিবরণ</th><th class="r">অফিস নিলো</th><th class="r">অফিস দিলো</th><th class="r">বাকি</th></tr>${rows}</table>
     <div class="po-sum">
-      <div><div class="l">মোট ধার</div><div class="v">${fmt(lo)}</div></div>
-      <div><div class="l">মোট ফেরত</div><div class="v green">${fmt(re)}</div></div>
+      <div><div class="l">অফিস নিলো (মোট)</div><div class="v">${fmt(lo)}</div></div>
+      <div><div class="l">অফিস দিলো (মোট)</div><div class="v green">${fmt(re)}</div></div>
       ${dueBox}
     </div>`,'a4');
 }
