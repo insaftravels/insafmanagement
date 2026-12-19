@@ -359,6 +359,7 @@
     <label>পাসওয়ার্ড</label>
     <input id="loginPass" type="password" placeholder="••••••••" autocomplete="current-password" onkeydown="if(event.key==='Enter')doLogin()">
     <button id="loginBtn" onclick="doLogin()">লগইন</button>
+    <div style="text-align:center;margin-top:12px"><a href="#" onclick="doResetPass();return false" style="color:#1a7aaa;font-size:13px;text-decoration:none;font-weight:600">পাসওয়ার্ড ভুলে গেছেন?</a></div>
     <div id="loginErr"></div>
   </div>
 </div>
@@ -787,8 +788,8 @@
 /* ========= ব্যবসার তথ্য (ফিক্সড — এখানে এডিট করুন) ========= */
 const BIZ={
   name:'ইনসাফ ট্রাভেলস',
-  address:'৪৪৩ রংমহল টাওয়ার, ৪র্থ তলা, বন্দর বাজার, সিলেট',
-  mobile:'০১৭১৫২৭৪২৫৭, ০১৬২১৪৭১৭৮০',
+  address:'৯ম তলা, রংমহল টাওয়ার, বন্দর বাজার, সিলেট',
+  mobile:'০১৭১৫-২৭৪৩৫৭, ০১৬২১-৪৭১৭৮০',
   email:'info@insaftravelsbd.com',
   web:'www.insaftravelsbd.com',
   logo:'data:image/png;base64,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'
@@ -820,8 +821,16 @@ async function doLogin(){
   const _b=lockBtn('loginBtn'); if(!_b)return;
   err.textContent='লগইন হচ্ছে...';
   try{ await fauth.signInWithEmailAndPassword(email,pass); err.textContent=''; $('loginPass').value=''; }
-  catch(e){ console.error(e); err.textContent='লগইন ব্যর্থ — ইমেইল/পাসওয়ার্ড মিলছে না'; }
+  catch(e){ console.error(e); err.style.color='#d9544d'; err.textContent='লগইন ব্যর্থ — ইমেইল/পাসওয়ার্ড মিলছে না'; }
   freeBtn(_b);
+}
+async function doResetPass(){
+  const email=($('loginEmail').value||'').trim(), err=$('loginErr');
+  if(!email){err.style.color='#d9544d';err.textContent='আগে উপরে আপনার ইমেইল লিখুন, তারপর আবার চাপ দিন';$('loginEmail').focus();return;}
+  err.style.color='#7a869a';err.textContent='রিসেট মেইল পাঠানো হচ্ছে...';
+  try{ await window._fbReady; await fauth.sendPasswordResetEmail(email);
+    err.style.color='#0e7c5a';err.textContent='✅ পাসওয়ার্ড রিসেটের মেইল পাঠানো হয়েছে — ইমেইল চেক করুন (স্প্যাম ফোল্ডারও দেখুন)';
+  }catch(e){ console.error(e); err.style.color='#d9544d';err.textContent='রিসেট মেইল পাঠানো যায়নি — ইমেইল ঠিক আছে কিনা দেখুন'; }
 }
 
 // রিয়েল-টাইম লিসেনার — সব ডিভাইসে সাথে সাথে আপডেট
@@ -849,7 +858,10 @@ const noBn=no=>String(no||''); // B-1026 ইংরেজিতেই
 // লিস্ট সবসময় "লাস্ট এন্ট্রি প্রথমে" দেখানোর জন্য — তারিখ, তারপর সিরিয়াল নম্বর দিয়ে টাই-ব্রেক
 const numPart=no=>{const m=String(no||'').match(/(\d+)/);return m?parseInt(m[1],10):0;};
 const byNewest=(a,b)=>{const n=numPart(b.no)-numPart(a.no);if(n)return n;return (b.date||'').localeCompare(a.date||'');};
-const cust=id=>DB.customers.find(c=>c.id===id)||{name:'—',mobile:''};
+const esc=s=>String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;');
+const validAmt=(v,label)=>{const n=+v;if(!isFinite(n)||n<=0){toast('⚠️ '+(label||'টাকার পরিমাণ')+' শূন্যের বেশি হতে হবে');return false;}return true;};
+const validNonNeg=(v,label)=>{if(v===''||v==null)return true;const n=+v;if(!isFinite(n)||n<0){toast('⚠️ '+(label||'টাকার পরিমাণ')+' মাইনাস হতে পারবে না');return false;}return true;};
+const cust=id=>DB.customers.find(c=>c.id===id)||{name:id?'মুছে ফেলা কাস্টমার':'—',mobile:'',address:'',passport:''};
 const book=id=>DB.bookings.find(b=>b.id===id)||{};
 const paidFor=bid=>DB.payments.filter(p=>p.bookingId===bid).reduce((s,p)=>s+ +p.amount,0);
 const bqty=b=>Math.max(1,+b.qty||1);
@@ -989,9 +1001,9 @@ function renderDashboard(){
   $('recentSales').innerHTML=recent.length?recent.map(b=>{
     const c=cust(b.customerId),pd=paidFor(b.id),du=bnet(b)-pd;
     return `<div class="item"><div class="top">
-      <div><div class="nm">${c.name} <span style="color:var(--teal);font-size:12px">#${noBn(b.no)}</span></div>
+      <div><div class="nm">${esc(c.name)} <span style="color:var(--teal);font-size:12px">#${noBn(b.no)}</span></div>
       <div class="meta">${dateBn(b.date)} · আদায় ${fmt(pd)}</div>
-      <span class="badge ${b.type==='উমরাহ'?'umrah':'ticket'}">${b.type}</span>
+      <span class="badge ${b.type==='উমরাহ'?'umrah':'ticket'}">${esc(b.type)}</span>
       <span class="badge ${du<=0?'paid':'due'}">${du<0?'অগ্রিম '+fmt(-du):du===0?'পরিশোধিত':'বাকি '+fmt(du)}</span></div>
       <div class="amt">${fmt(bnet(b))}</div></div></div>`;
   }).join(''):`<div class="empty"><span class="ic">📋</span>কোনো বুকিং নেই</div>`;
@@ -1009,9 +1021,9 @@ function renderCustomers(){
   $('customerList').innerHTML=list.length?list.slice(0,SHOW.c).map(c=>{
     const n=DB.bookings.filter(b=>b.customerId===c.id).length;
     return `<div class="item"><div class="top">
-      <div><div class="nm">${c.name}</div>
-      <div class="meta">📱 ${c.mobile||'—'}${c.passport?' · 🛂 '+c.passport:''}</div>
-      <div class="meta">📍 ${c.address||'—'}</div>
+      <div><div class="nm">${esc(c.name)}</div>
+      <div class="meta">📱 ${esc(c.mobile)||'—'}${c.passport?' · 🛂 '+esc(c.passport):''}</div>
+      <div class="meta">📍 ${esc(c.address)||'—'}</div>
       <div class="meta">${n} টি বুকিং${c.expire?' · মেয়াদ '+dateBn(c.expire):''}</div>
       ${expiryWarn(c.expire)}</div>
       <div class="acts">
@@ -1030,15 +1042,15 @@ function renderBookings(){
     const c=cust(b.customerId),pd=paidFor(b.id),du=bnet(b)-pd,prof=bnet(b)-bcost(b);
     const hasCost=!!(+b.cost);
     const tcls=b.type==='উমরাহ'||b.type==='হজ্ব'?'umrah':'ticket';
-    const extra=b.pkg?(' · '+b.pkg):b.airline?(' · '+b.airline+(b.route?' '+b.route:'')):'';
+    const extra=b.pkg?(' · '+esc(b.pkg)):b.airline?(' · '+esc(b.airline)+(b.route?' '+esc(b.route):'')):'';
     const q=bqty(b);
     const qLine=q>1?`<div class="meta">সংখ্যা ${q} জন × ${fmt(b.total)} = মোট ${fmt(bnet(b))}</div>`:'';
     return `<div class="item"><div class="top">
-      <div><div class="nm">${c.name} <span style="color:var(--teal);font-size:12px">#${noBn(b.no)}</span>${q>1?` <span class="badge umrah" style="margin:0">×${q}</span>`:''}</div>
+      <div><div class="nm">${esc(c.name)} <span style="color:var(--teal);font-size:12px">#${noBn(b.no)}</span>${q>1?` <span class="badge umrah" style="margin:0">×${q}</span>`:''}</div>
       <div class="meta">${dateBn(b.date)} · বিক্রয় ${fmt(b.total)}${q>1?'/জন':''}${b.discount?' − ছাড় '+fmt(b.discount):''}${hasCost?' · কস্ট '+fmt(b.cost)+(q>1?'/জন':''):''}</div>
       ${qLine}
       <div class="meta">আদায় ${fmt(pd)} · ${hasCost?`প্রফিট <b style="color:var(--green)">${fmt(prof)}</b> <span style="color:var(--muted)">(আনুমানিক)</span>`:`<span style="color:var(--red)">⚠️ কস্ট বসান</span>`}${extra}</div>
-      <span class="badge ${tcls}">${b.type}</span>
+      <span class="badge ${tcls}">${esc(b.type)}</span>
       ${!hasCost?`<span class="badge due">⚠️ কস্ট বাকি</span>`:''}
       <span class="badge ${du<=0?(du<0?'adv':'paid'):'due'}">${du<0?'অগ্রিম '+fmt(-du):du===0?'পরিশোধিত':'বাকি '+fmt(du)}</span></div>
       <div class="acts">
@@ -1058,9 +1070,9 @@ function renderPayments(){
     const b=p.bookingId?book(p.bookingId):null;
     const tag=b?`<span style="color:var(--teal);font-size:12px">বুকিং #${noBn(b.no||'')}</span>`:`<span class="badge adv" style="margin:0">নামে ক্রেডিট</span>`;
     return `<div class="item"><div class="top">
-      <div><div class="nm">${c.name} <span style="color:var(--orange);font-size:12px">#${noBn(p.no||'')}</span></div>
+      <div><div class="nm">${esc(c.name)} <span style="color:var(--orange);font-size:12px">#${noBn(p.no||'')}</span></div>
       <div class="meta">${dateBn(p.date)} · ${tag}</div>
-      <span class="badge pill-method">${p.method}</span></div>
+      <span class="badge pill-method">${esc(p.method)}</span></div>
       <div class="acts"><div class="amt" style="color:var(--green);text-align:center">${fmt(p.amount)}</div>
       <button class="act pr" onclick="printPayment('${p.id}')">বিস্তারিত</button>
       <button class="act ed" onclick="editPayment('${p.id}')">এডিট</button>
@@ -1075,9 +1087,10 @@ function renderExpenses(){
   const list=[...DB.expenses].sort(byNewest).filter(e=>(e.no||'').includes(q));
   $('expenseList').innerHTML=list.length?list.slice(0,SHOW.e).map(e=>`
     <div class="item"><div class="top">
-      <div><div class="nm">${e.category} <span style="color:var(--orange);font-size:12px">#${noBn(e.no||'')}</span></div>
-      <div class="meta">${dateBn(e.date)}${e.note?' · '+e.note:''}</div></div>
+      <div><div class="nm">${esc(e.category)} <span style="color:var(--orange);font-size:12px">#${noBn(e.no||'')}</span></div>
+      <div class="meta">${dateBn(e.date)}${e.note?' · '+esc(e.note):''}</div></div>
       <div class="acts"><div class="amt" style="color:var(--red);text-align:center">${fmt(e.amount)}</div>
+      <button class="act pr" onclick="printExpense('${e.id}')">মেমো</button>
       <button class="act ed" onclick="editExpense('${e.id}')">এডিট</button>
       <button class="act del" onclick="delExpense('${e.id}')">মুছুন</button></div>
       </div></div>`).join('')+moreBtn('e',list.length):`<div class="empty"><span class="ic">🧾</span>কোনো খরচ নেই</div>`;
@@ -1092,10 +1105,10 @@ function renderPackages(){
     const buyer=bks.length?`👥 ক্রেতা: ${toBn(ppl)} জন · ${toBn(bks.length)} বুকিং`:`👥 এখনো ক্রেতা নেই`;
     return `
     <div class="item"><div class="top">
-      <div><div class="nm">${k.name} <span class="badge umrah" style="margin:0">${k.cat}</span></div>
+      <div><div class="nm">${esc(k.name)} <span class="badge umrah" style="margin:0">${esc(k.cat)}</span></div>
       ${k.price?`<div class="meta">মূল্য ${fmt(k.price)}</div>`:''}
-      <div class="meta">${pkgLines(k).map(x=>x[0]+': '+x[1]).join(' · ')||'—'}</div>
-      ${k.terms?`<div class="meta">শর্ত: ${k.terms}</div>`:''}
+      <div class="meta">${pkgLines(k).map(x=>esc(x[0])+': '+esc(x[1])).join(' · ')||'—'}</div>
+      ${k.terms?`<div class="meta">শর্ত: ${esc(k.terms)}</div>`:''}
       <div class="meta" style="color:var(--teal);font-weight:600;margin-top:4px">${buyer}</div></div>
       <div class="acts">
       <button class="act pr" onclick="printPackage('${k.id}')">📄 কোটেশন</button>
@@ -1113,13 +1126,13 @@ function custOptions(q){
 }
 function filterBCust(){
   const box=$('bCustList'),list=custOptions($('bCustSearch').value);
-  box.innerHTML=list.length?list.map(c=>`<div onclick="pickBCust('${c.id}')">${c.name} — ${c.mobile||''}</div>`).join(''):`<div class="none">পাওয়া যায়নি</div>`;
+  box.innerHTML=list.length?list.map(c=>`<div onclick="pickBCust('${c.id}')">${esc(c.name)} — ${esc(c.mobile||'')}</div>`).join(''):`<div class="none">পাওয়া যায়নি</div>`;
   box.classList.add('show');
 }
 function pickBCust(id){const c=cust(id);$('bCustomer').value=id;$('bCustSearch').value=c.name;$('bCustList').classList.remove('show');syncPaxRows();}
 function filterPCust(){
   const box=$('pCustList'),list=custOptions($('pCustSearch').value);
-  box.innerHTML=list.length?list.map(c=>{const du=custTotal(c.id)-custPaid(c.id);return `<div onclick="pickPCust('${c.id}')">${c.name} · বাকি ${fmt(du)}</div>`;}).join(''):`<div class="none">পাওয়া যায়নি</div>`;
+  box.innerHTML=list.length?list.map(c=>{const du=custTotal(c.id)-custPaid(c.id);return `<div onclick="pickPCust('${c.id}')">${esc(c.name)} · বাকি ${fmt(du)}</div>`;}).join(''):`<div class="none">পাওয়া যায়নি</div>`;
   box.classList.add('show');
 }
 function pickPCust(id){const c=cust(id);$('pCustomer').value=id;$('pCustSearch').value=c.name;$('pCustList').classList.remove('show');fillPayBookings();showBookingInfo();}
@@ -1136,7 +1149,7 @@ function toggleBookingFields(){
   const pkgs=DB.packages.filter(k=>k.cat===t);
   if(pkgs.length){
     $('bPkgWrap').style.display='block';
-    $('bPkg').innerHTML=`<option value="">— প্যাকেজ ছাড়া —</option>`+pkgs.map(k=>`<option value="${k.id}">${k.name}${k.price?' ('+fmt(k.price)+')':''}</option>`).join('');
+    $('bPkg').innerHTML=`<option value="">— প্যাকেজ ছাড়া —</option>`+pkgs.map(k=>`<option value="${esc(k.id)}">${esc(k.name)}${k.price?' ('+fmt(k.price)+')':''}</option>`).join('');
   }else $('bPkgWrap').style.display='none';
   $('bFlightWrap').style.display=t==='টিকেট'?'block':'none';
   if($('bExtraWrap'))$('bExtraWrap').style.display=t==='টিকেট'?'none':'block';
@@ -1146,7 +1159,7 @@ function fillPayBookings(){
   const cid=$('pCustomer').value;
   const bks=[...DB.bookings].filter(b=>b.customerId===cid).sort((a,b)=>b.date.localeCompare(a.date));
   let opts=`<option value="">— নির্দিষ্ট বুকিং নয় (নামে ক্রেডিট) —</option>`;
-  opts+=bks.map(b=>{const du=bnet(b)-paidFor(b.id);return `<option value="${b.id}">#${noBn(b.no)} · ${b.type} · ${dateBn(b.date)} · বাকি ${fmt(du)}</option>`;}).join('');
+  opts+=bks.map(b=>{const du=bnet(b)-paidFor(b.id);return `<option value="${esc(b.id)}">#${noBn(b.no)} · ${esc(b.type)} · ${dateBn(b.date)} · বাকি ${fmt(du)}</option>`;}).join('');
   $('pBooking').innerHTML=opts;
 }
 function showBookingInfo(){
@@ -1154,9 +1167,9 @@ function showBookingInfo(){
   if(!cid){el.style.display='none';return;}
   const c=cust(cid),bid=$('pBooking').value;el.style.display='block';
   if(bid){const b=book(bid),pd=paidFor(b.id),du=bnet(b)-pd;
-    el.innerHTML=`<b>#${noBn(b.no)} · ${c.name}</b><br>মোট মূল্য: <b>${fmt(bnet(b))}</b> · জমা: <b style="color:var(--green)">${fmt(pd)}</b> · বাকি: <b style="color:var(--orange)">${fmt(du)}</b>`;
+    el.innerHTML=`<b>#${noBn(b.no)} · ${esc(c.name)}</b><br>মোট মূল্য: <b>${fmt(bnet(b))}</b> · জমা: <b style="color:var(--green)">${fmt(pd)}</b> · বাকি: <b style="color:var(--orange)">${fmt(du)}</b>`;
   }else{const tot=custTotal(cid),pd=custPaid(cid),du=tot-pd,n=DB.bookings.filter(b=>b.customerId===cid).length;
-    el.innerHTML=`<b>${c.name} — সব বুকিং (${n})</b><br>মোট মূল্য: <b>${fmt(tot)}</b> · জমা: <b style="color:var(--green)">${fmt(pd)}</b> · বাকি: <b style="color:var(--orange)">${fmt(du)}</b><br><span style="color:var(--muted)">নামে ক্রেডিট হবে।</span>`;}
+    el.innerHTML=`<b>${esc(c.name)} — সব বুকিং (${n})</b><br>মোট মূল্য: <b>${fmt(tot)}</b> · জমা: <b style="color:var(--green)">${fmt(pd)}</b> · বাকি: <b style="color:var(--orange)">${fmt(du)}</b><br><span style="color:var(--muted)">নামে ক্রেডিট হবে।</span>`;}
 }
 
 function renderAll(){renderDashboard();renderCustomers();renderBookings();renderPayments();renderExpenses();renderPackages();
@@ -1195,12 +1208,9 @@ function showCustForm(open){const card=$('cFormCard'),btn=$('cFormToggle');if(!c
 function toggleCustForm(){
   if($('cFormCard').style.display==='none'){editCustomerId=null;$('cEdbar').classList.remove('show');$('cSubmit').textContent='সেভ করুন';['cName','cMobile','cPassport','cAddress','cIssue','cExpire'].forEach(i=>$(i).value='');showCustForm(true);}
   else cancelEditCustomer();}
-function delCustomer(id){const _nm=cust(id).name;hardDelete(_nm,async()=>{
-  try{const batch=fdb.batch();
-    batch.delete(fdb.collection('customers').doc(id));
-    DB.bookings.filter(b=>b.customerId===id).forEach(b=>batch.delete(fdb.collection('bookings').doc(b.id)));
-    DB.payments.filter(p=>p.customerId===id).forEach(p=>batch.delete(fdb.collection('payments').doc(p.id)));
-    await batch.commit();logAct('delete','কাস্টমার',_nm);toast('✅ কাস্টমার মুছে ফেলা হয়েছে');
+function delCustomer(id){const _nm=cust(id).name;hardDelete(_nm+' (বুকিং-পেমেন্ট থেকে যাবে)',async()=>{
+  try{await fdb.collection('customers').doc(id).delete();
+    logAct('delete','কাস্টমার',_nm);toast('✅ কাস্টমার মুছে ফেলা হয়েছে — বুকিং-পেমেন্ট রয়ে গেছে');
   }catch(e){console.error(e);toast('❌ মুছতে ব্যর্থ');}
 });}
 
@@ -1215,7 +1225,6 @@ function calcProfit(){
 }
 
 /* ---- যাত্রী তালিকা (passenger rows) ---- */
-const esc=s=>String(s==null?'':s).replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;');
 function paxRowHTML(i,p){p=p||{};const g=p.gender||'';
   return `<div class="pax-row"><div class="pax-head">যাত্রী ${toBn(i+1)}</div>
     <input class="pax-name" placeholder="নাম" value="${esc(p.name)}">
@@ -1233,7 +1242,7 @@ function readPaxFromDOM(){return [...document.querySelectorAll('#bPaxList .pax-r
 function buildPaxRows(arr){arr=arr||[];const q=Math.max(1,+$('bQty').value||1),n=Math.max(q,arr.length);
   let h='';for(let i=0;i<n;i++)h+=paxRowHTML(i,arr[i]||{});if($('bPaxList'))$('bPaxList').innerHTML=h;}
 function syncPaxRows(){const arr=readPaxFromDOM(),c=cust($('bCustomer').value);
-  if(c&&c.name&&c.name!=='—'&&(!arr[0]||(!arr[0].name&&!arr[0].passport)))
+  if(c&&c.name&&c.name!=='—'&&c.name!=='মুছে ফেলা কাস্টমার'&&(!arr[0]||(!arr[0].name&&!arr[0].passport)))
     arr[0]=Object.assign({},arr[0]||{},{name:c.name,passport:c.passport||''});
   buildPaxRows(arr);}
 function paxClean(){return readPaxFromDOM().filter(p=>p.name||p.passport||p.gender||p.age||p.roomNo);}
@@ -1245,6 +1254,10 @@ async function saveBooking(){
   const customerId=$('bCustomer').value,total=$('bTotal').value,cost=$('bCost').value,date=$('bDate').value;
   if(!customerId)return toast('কাস্টমার বাছুন');
   if(!total||!date)return toast('মূল্য ও তারিখ দিন');
+  if(!validAmt(total,'বুকিং মূল্য'))return;
+  if(!validNonNeg(cost,'কস্ট'))return;
+  if(!validNonNeg($('bDiscount').value,'ছাড়'))return;
+  if(!validNonNeg($('bExtraCharge').value,'এক্সট্রা চার্জ'))return;
   let type=$('bType').value;
   if(type==='অন্যান্য'){type=$('bTypeOther').value.trim();if(!type)return toast('ধরন লিখুন');}
   const roomType=$('bRoomType').value.trim();
@@ -1315,6 +1328,11 @@ async function savePayment(){
   const customerId=$('pCustomer').value,bookingId=$('pBooking').value,amount=$('pAmount').value,date=$('pDate').value;
   if(!customerId)return toast('কাস্টমার বাছুন');
   if(!amount||!date)return toast('টাকা ও তারিখ দিন');
+  if(!validAmt(amount,'পেমেন্টের টাকা'))return;
+  {const _old=editPaymentId?DB.payments.find(x=>x.id===editPaymentId):null;
+   let _due=bookingId?(bnet(book(bookingId))-paidFor(bookingId)):(custTotal(customerId)-custPaid(customerId));
+   if(_old&&((bookingId&&_old.bookingId===bookingId)||(!bookingId&&_old.customerId===customerId)))_due+=+_old.amount||0;
+   if(+amount>_due&&!confirm('⚠️ বাকি আছে '+fmt(Math.max(0,_due))+', কিন্তু পেমেন্ট দিচ্ছেন '+fmt(+amount)+' — বাকির চেয়ে বেশি। তবু সেভ করবেন?'))return;}
   const _b=lockBtn('pSubmit'); if(!_b)return;
   try{
     if(editPaymentId){
@@ -1350,6 +1368,7 @@ let editExpenseId=null;
 async function addExpense(){
   const amount=$('eAmount').value,date=$('eDate').value;
   if(!amount||!date)return toast('পরিমাণ ও তারিখ দিন');
+  if(!validAmt(amount,'খরচের পরিমাণ'))return;
   const rec={category:$('eCat').value,amount:+amount,date,note:$('eNote').value.trim()};
   const _b=lockBtn('eSubmit'); if(!_b)return;
   try{
@@ -1358,8 +1377,9 @@ async function addExpense(){
       await fdb.collection('expenses').doc(editExpenseId).update(rec);editExpenseId=null;
       $('eEdbar').classList.remove('show');$('eSubmit').textContent='+ খরচ যোগ করুন';toast('✅ খরচ আপডেট হয়েছে');
       logAct('edit','খরচ',(_eno?_eno+' · ':'')+rec.category+' · '+fmt(rec.amount));}
-    else{const no=await nextNo('eseq','E-',100);await fdb.collection('expenses').add(Object.assign({no},rec));toast('✅ খরচ যোগ হয়েছে');
-      logAct('add','খরচ',no+' · '+rec.category+' · '+fmt(rec.amount));}
+    else{const no=await nextNo('eseq','E-',100);const ref=await fdb.collection('expenses').add(Object.assign({no},rec));toast('✅ খরচ যোগ হয়েছে');
+      if(!DB.expenses.some(x=>x.id===ref.id))DB.expenses.push(Object.assign({id:ref.id,no},rec));
+      logAct('add','খরচ',no+' · '+rec.category+' · '+fmt(rec.amount));printExpense(ref.id);}
     $('eAmount').value='';$('eNote').value='';$('eDate').value=today();
   }catch(e){console.error(e);toast('❌ সেভ ব্যর্থ');}
   finally{freeBtn(_b);}
@@ -1387,7 +1407,7 @@ function renderSuppliers(){
     const n=DB.supplierBills.filter(x=>x.supplierId===s.id).length+DB.supplierPayments.filter(x=>x.supplierId===s.id).length;
     const balBadge=bal>0?`<span class="badge due">বাকি ${fmt(bal)}</span>`:bal<0?`<span class="badge adv">অগ্রিম ${fmt(-bal)}</span>`:`<span class="badge paid">পরিশোধিত</span>`;
     return `<div class="item" onclick="openSupplierDetail('${s.id}')" style="cursor:pointer"><div class="top">
-      <div><div class="nm">${s.name}</div>
+      <div><div class="nm">${esc(s.name)}</div>
       <div class="meta">${n} টি লেনদেন</div>
       ${balBadge}</div>
       </div></div>`;
@@ -1399,8 +1419,8 @@ function suppTxnRow(t,isBill){
   const ref=isBill?(t.bookingId&&book(t.bookingId).no?'বুকিং #'+book(t.bookingId).no:'সাপ্লায়ার নামে'):(t.method||'');
   const kind=isBill?'bill':'payment';
   return `<div class="item"><div class="top">
-    <div><div class="nm">${s.name} <span style="color:${isBill?'var(--orange)':'var(--teal)'};font-size:12px">#${noBn(t.no||'')}</span></div>
-    <div class="meta">${dateBn(t.date)}${ref?' · '+ref:''}${t.note?' · '+t.note:''}</div>
+    <div><div class="nm">${esc(s.name)} <span style="color:${isBill?'var(--orange)':'var(--teal)'};font-size:12px">#${noBn(t.no||'')}</span></div>
+    <div class="meta">${dateBn(t.date)}${ref?' · '+esc(ref):''}${t.note?' · '+esc(t.note):''}</div>
     <span class="badge ${isBill?'ticket':'paid'}">${isBill?'বিল':'পেমেন্ট'}</span></div>
     <div class="acts"><div class="amt" style="color:${isBill?'var(--red)':'var(--green)'};text-align:center">${fmt(t.amount)}</div>
     <button class="act ed" onclick="editSuppTxn('${kind}','${t.id}')">এডিট</button>
@@ -1420,7 +1440,7 @@ function renderSuppTxns(){
 function suppOptions(q){q=(q||'').toLowerCase();return DB.suppliers.filter(s=>s.name.toLowerCase().includes(q)||(s.mobile||'').includes(q));}
 function filterStSupp(){
   const box=$('stSuppList'),list=suppOptions($('stSuppSearch').value);
-  box.innerHTML=list.length?list.map(s=>{const bal=suppBillTotal(s.id)-suppPayTotal(s.id);return `<div onclick="pickStSupp('${s.id}')">${s.name}${s.mobile?' — '+s.mobile:''} · ${bal>0?'বাকি '+fmt(bal):bal<0?'অগ্রিম '+fmt(-bal):'পরিশোধিত'}</div>`;}).join(''):`<div class="none">পাওয়া যায়নি</div>`;
+  box.innerHTML=list.length?list.map(s=>{const bal=suppBillTotal(s.id)-suppPayTotal(s.id);return `<div onclick="pickStSupp('${s.id}')">${esc(s.name)}${s.mobile?' — '+esc(s.mobile):''} · ${bal>0?'বাকি '+fmt(bal):bal<0?'অগ্রিম '+fmt(-bal):'পরিশোধিত'}</div>`;}).join(''):`<div class="none">পাওয়া যায়নি</div>`;
   box.classList.add('show');
 }
 function pickStSupp(id){const s=supp(id);$('stSupplier').value=id;$('stSuppSearch').value=s.name;$('stSuppList').classList.remove('show');showSuppInfo();}
@@ -1428,7 +1448,7 @@ function pickStSupp(id){const s=supp(id);$('stSupplier').value=id;$('stSuppSearc
 function fillSuppBookings(){
   if(!$('stBooking'))return;
   const bks=[...DB.bookings].sort((a,b)=>(b.date||'').localeCompare(a.date||''));
-  $('stBooking').innerHTML=`<option value="">— সাপ্লায়ার নামে (বুকিং ছাড়া) —</option>`+bks.map(b=>`<option value="${b.id}">#${noBn(b.no)} · ${cust(b.customerId).name} · ${b.type}</option>`).join('');
+  $('stBooking').innerHTML=`<option value="">— সাপ্লায়ার নামে (বুকিং ছাড়া) —</option>`+bks.map(b=>`<option value="${esc(b.id)}">#${noBn(b.no)} · ${esc(cust(b.customerId).name)} · ${esc(b.type)}</option>`).join('');
 }
 function toggleSuppTxnFields(){
   if(!$('stType'))return;
@@ -1443,7 +1463,7 @@ function showSuppInfo(){
   if(!sid){el.style.display='none';return;}
   const s=supp(sid),bill=suppBillTotal(sid),pay=suppPayTotal(sid),bal=bill-pay;
   el.style.display='block';
-  el.innerHTML=`<b>${s.name}</b><br>মোট বিল: <b>${fmt(bill)}</b> · পেমেন্ট: <b style="color:var(--green)">${fmt(pay)}</b> · ${bal<0?'অগ্রিম':'বাকি'}: <b style="color:${bal>0?'var(--orange)':'var(--green)'}">${fmt(Math.abs(bal))}</b>`;
+  el.innerHTML=`<b>${esc(s.name)}</b><br>মোট বিল: <b>${fmt(bill)}</b> · পেমেন্ট: <b style="color:var(--green)">${fmt(pay)}</b> · ${bal<0?'অগ্রিম':'বাকি'}: <b style="color:${bal>0?'var(--orange)':'var(--green)'}">${fmt(Math.abs(bal))}</b>`;
 }
 
 async function addSupplier(){
@@ -1485,6 +1505,7 @@ async function saveSuppTxn(){
   if(!supplierId)return toast('সাপ্লায়ার বাছুন');
   if(!type)return toast('ধরন বাছুন — বিল নাকি পেমেন্ট');
   if(!amount||!date)return toast('পরিমাণ ও তারিখ দিন');
+  if(!validAmt(amount,'পরিমাণ'))return;
   const _b=lockBtn('stSubmit'); if(!_b)return;
   try{
     if(editTxn){
@@ -1568,7 +1589,7 @@ function renderSupplierDetailPage(){
     const kind=isBill?'bill':'payment';
     return `<div class="lg-txn">
       <div class="lg-tic ${isBill?'in':'out'}">${isBill?'⬇️':'⬆️'}</div>
-      <div style="flex:1;min-width:0"><div class="nm">${ref} <span style="font-size:11px;color:${isBill?'var(--orange)':'var(--green)'}">#${noBn(t.no||'')}</span></div>
+      <div style="flex:1;min-width:0"><div class="nm">${esc(ref)} <span style="font-size:11px;color:${isBill?'var(--orange)':'var(--green)'}">#${noBn(t.no||'')}</span></div>
       <div class="meta">${dateBn(t.date)}${t.note?' · '+esc(t.note):''}</div>
       <div class="mini2"><button onclick="editSuppTxn('${kind}','${t.id}')">এডিট</button><button onclick="delSuppTxn('${kind}','${t.id}')">মুছুন</button></div></div>
       <div class="amt ${isBill?'in':'out'}">${isBill?'+ ':'− '}${fmt(t.amount)}</div>
@@ -1676,6 +1697,7 @@ async function saveLgTxn(){
   const amount=$('lgAmount').value,date=$('lgDate').value,note=$('lgNote').value.trim();
   if(!partyId)return toast('পার্টি পাওয়া যায়নি');
   if(!amount||!date)return toast('পরিমাণ ও তারিখ দিন');
+  if(!validAmt(amount,'পরিমাণ'))return;
   const _b=lockBtn('lgSubmit');if(!_b)return;
   try{
     if(editLgTxnId){
@@ -1778,6 +1800,7 @@ function readPkgForm(){
 function clearPkgForm(){['kName','kAirline','kDate','kMakkah','kMadinah','kRoom','kFood','kTerms','kPrice'].forEach(i=>$(i).value='');}
 async function addPackage(){
   if(!$('kName').value.trim())return toast('প্যাকেজের নাম দিন');
+  if(!validNonNeg($('kPrice').value,'প্যাকেজ মূল্য'))return;
   const rec=readPkgForm();
   const _b=lockBtn('kSubmit'); if(!_b)return;
   try{
@@ -1807,9 +1830,9 @@ function delPackage(id){const k=DB.packages.find(x=>x.id===id);const _lab=k.name
    ========================================================= */
 const periodLabel=()=>period==='month'?'এই মাসের':period==='year'?'এই বছরের':'সর্বমোট';
 function bizHeader(){
-  const info=[BIZ.address, BIZ.mobile, BIZ.email, BIZ.web].filter(Boolean).join(' · ');
+  const info=[BIZ.address, BIZ.mobile, BIZ.email, BIZ.web].filter(Boolean).map(esc).join(' · ');
   return `<div class="rc-head"><img src="${BIZ.logo}" alt="">
-    <div class="biz"><h1>${BIZ.name}</h1><div class="tag">হজ্ব উমরাহ ও হোটেল বুকিং স্পেশালিষ্ট</div>
+    <div class="biz"><h1>${esc(BIZ.name)}</h1><div class="tag">হজ্ব উমরাহ ও হোটেল বুকিং স্পেশালিষ্ট</div>
     <div class="info">${info}</div></div></div>`;
 }
 function printShell(title,inner,size){
@@ -1817,8 +1840,8 @@ function printShell(title,inner,size){
       <button class="pr" onclick="window.print()">🖨️ প্রিন্ট / PDF সেভ</button>
       <button class="cl" onclick="closePrint()">✕ বন্ধ</button></div>
     <div class="po-page ${size==='half'?'half':''}">${bizHeader()}
-      <div class="rc-title">${title}</div>${inner}
-      <div class="rc-foot"><span>ধন্যবাদ — ${BIZ.name}</span><span>তারিখ: ${dateBn(today())}</span></div>
+      <div class="rc-title">${esc(title)}</div>${inner}
+      <div class="rc-foot"><span>ধন্যবাদ — ${esc(BIZ.name)}</span><span>তারিখ: ${dateBn(today())}</span></div>
     </div>`;
   $('printArea').classList.add('show');$('printArea').scrollTop=0;
 }
@@ -1831,10 +1854,10 @@ function printPayment(pid){
   const tot=custTotal(p.customerId),paid=custPaid(p.customerId),due=tot-paid;
   printShell('পেমেন্ট রসিদ (মানি রিসিট)',`
     <div class="rc-meta"><span>রসিদ নং: #${noBn(p.no||('P-'+p.id.slice(-4)))}</span><span>তারিখ: ${dateBn(p.date)}</span></div>
-    <div class="rc-row3"><span class="k">কাস্টমার</span><span class="v">${c.name}</span><span class="en">Customer</span></div>
-    <div class="rc-row3"><span class="k">মোবাইল</span><span class="v">${c.mobile||'—'}</span><span class="en">Mobile</span></div>
-    <div class="rc-row3"><span class="k">খাত</span><span class="v">${b?('#'+b.no+' · '+b.type):'নামে ক্রেডিট'}</span><span class="en">Account</span></div>
-    <div class="rc-row3"><span class="k">পেমেন্ট মেথড</span><span class="v">${p.method}</span><span class="en">Payment Method</span></div>
+    <div class="rc-row3"><span class="k">কাস্টমার</span><span class="v">${esc(c.name)}</span><span class="en">Customer</span></div>
+    <div class="rc-row3"><span class="k">মোবাইল</span><span class="v">${esc(c.mobile)||'—'}</span><span class="en">Mobile</span></div>
+    <div class="rc-row3"><span class="k">খাত</span><span class="v">${b?('#'+esc(b.no)+' · '+esc(b.type)):'নামে ক্রেডিট'}</span><span class="en">Account</span></div>
+    <div class="rc-row3"><span class="k">পেমেন্ট মেথড</span><span class="v">${esc(p.method)}</span><span class="en">Payment Method</span></div>
     <div class="rc-amount"><div class="l">জমা টাকা</div><div class="n">${fmt(p.amount)}</div></div>
     <div class="rc-row3"><span class="k">মোট মূল্য</span><span class="v">${fmt(tot)}</span><span class="en">Total</span></div>
     <div class="rc-row3"><span class="k">মোট জমা</span><span class="v green">${fmt(paid)}</span><span class="en">Paid</span></div>
@@ -1908,7 +1931,7 @@ function printReport(){
     </div>
     <h3>বুকিং সমূহ (${bks.length})</h3>
     <table><tr><th>কাস্টমার</th><th>ধরন</th><th class="r">বিক্রয়</th><th class="r">আদায়</th><th class="r">বাকি</th></tr>
-    ${bks.map(b=>{const c=cust(b.customerId),pd=paidFor(b.id);return `<tr><td>${c.name}</td><td>${b.type}</td><td class="r">${fmt(bnet(b))}</td><td class="r">${fmt(pd)}</td><td class="r">${fmt(bnet(b)-pd)}</td></tr>`;}).join('')}
+    ${bks.map(b=>{const c=cust(b.customerId),pd=paidFor(b.id);return `<tr><td>${esc(c.name)}</td><td>${esc(b.type)}</td><td class="r">${fmt(bnet(b))}</td><td class="r">${fmt(pd)}</td><td class="r">${fmt(bnet(b)-pd)}</td></tr>`;}).join('')}
     </table>`,'a4');
 }
 function printBookings(){
@@ -1920,7 +1943,7 @@ function printBookings(){
   printShell('সব বুকিং লিস্ট',`
     <h3>সব বুকিং (${list.length}) <span style="font-weight:400;font-size:11px;color:#7a869a">— কস্ট/প্রফিট আনুমানিক</span></h3>
     <div style="overflow-x:auto"><table class="wt"><tr><th>নং</th><th>কাস্টমার</th><th>ধরন</th><th class="r">সংখ্যা</th><th class="r">বিক্রয়</th><th class="r">কস্ট</th><th class="r">প্রফিট</th><th class="r">বাকি</th></tr>
-    ${list.map(b=>{const c=cust(b.customerId),pd=paidFor(b.id),hc=!!(+b.cost);return `<tr><td>${noBn(b.no)}</td><td>${c.name}</td><td>${b.type}</td><td class="r">${bqty(b)}</td><td class="r">${fmt(bnet(b))}</td><td class="r">${hc?fmt(bcost(b)):'—'}</td><td class="r green">${hc?fmt(bnet(b)-bcost(b)):'—'}</td><td class="r orange">${fmt(bnet(b)-pd)}</td></tr>`;}).join('')}
+    ${list.map(b=>{const c=cust(b.customerId),pd=paidFor(b.id),hc=!!(+b.cost);return `<tr><td>${noBn(b.no)}</td><td>${esc(c.name)}</td><td>${esc(b.type)}</td><td class="r">${bqty(b)}</td><td class="r">${fmt(bnet(b))}</td><td class="r">${hc?fmt(bcost(b)):'—'}</td><td class="r green">${hc?fmt(bnet(b)-bcost(b)):'—'}</td><td class="r orange">${fmt(bnet(b)-pd)}</td></tr>`;}).join('')}
     <tr><th colspan="4">মোট</th><th class="r">${fmt(sales)}</th><th class="r">${fmt(cost)}</th><th class="r green">${fmt(profit)}</th><th class="r orange">${fmt(tdue)}</th></tr></table></div>`,'a4');
 }
 function printExpenses(){
@@ -1928,21 +1951,30 @@ function printExpenses(){
   printShell('খরচ হিসাব',`
     <h3>অফিস খরচ (${list.length})</h3>
     <table><tr><th>তারিখ</th><th>ধরন</th><th>নোট</th><th class="r">পরিমাণ</th></tr>
-    ${list.map(e=>`<tr><td>${dateBn(e.date)}</td><td>${e.category}</td><td>${e.note||'—'}</td><td class="r red">${fmt(e.amount)}</td></tr>`).join('')}
+    ${list.map(e=>`<tr><td>${dateBn(e.date)}</td><td>${esc(e.category)}</td><td>${esc(e.note)||'—'}</td><td class="r red">${fmt(e.amount)}</td></tr>`).join('')}
     <tr><th colspan="3">মোট খরচ</th><th class="r red">${fmt(total)}</th></tr></table>`,'a4');
+}
+function printExpense(id){
+  const e=DB.expenses.find(x=>x.id===id);if(!e)return;
+  printShell('খরচ মেমো',`
+    <div class="rc-meta"><span>মেমো নং: #${noBn(e.no||('E-'+e.id.slice(-4)))}</span><span>তারিখ: ${dateBn(e.date)}</span></div>
+    <div class="rc-row3"><span class="k">খরচের ধরন</span><span class="v">${esc(e.category)}</span><span class="en">Category</span></div>
+    <div class="rc-row3"><span class="k">নোট</span><span class="v">${esc(e.note)||'—'}</span><span class="en">Note</span></div>
+    <div class="rc-amount" style="background:#fdecea;border-color:#f3c6c2"><div class="l">খরচের পরিমাণ</div><div class="n" style="color:var(--red)">${fmt(e.amount)}</div></div>
+    <div class="rc-foot" style="border:0;margin-top:18px"><div class="rc-sign"><div class="ln"></div>খরচকারীর স্বাক্ষর</div><div class="rc-sign"><div class="ln"></div>কর্তৃপক্ষ</div></div>`,'half');
 }
 function printCustomer(id){
   const c=cust(id),bks=DB.bookings.filter(b=>b.customerId===id),totSale=custTotal(id),totPaid=custPaid(id);
   const rows=bks.map(b=>{const pd=paidFor(b.id);
-    const pays=DB.payments.filter(p=>p.bookingId===b.id).map(p=>`${dateBn(p.date)} ${p.method} ${fmt(p.amount)}`).join('<br>')||'—';
-    return `<tr><td>#${noBn(b.no)}<br>${dateBn(b.date)}</td><td>${b.type}${bqty(b)>1?` ×${bqty(b)}`:''}</td><td class="r">${fmt(bnet(b))}</td><td>${pays}</td><td class="r">${fmt(bnet(b)-pd)}</td></tr>`;}).join('');
+    const pays=DB.payments.filter(p=>p.bookingId===b.id).map(p=>`${dateBn(p.date)} ${esc(p.method)} ${fmt(p.amount)}`).join('<br>')||'—';
+    return `<tr><td>#${noBn(b.no)}<br>${dateBn(b.date)}</td><td>${esc(b.type)}${bqty(b)>1?` ×${bqty(b)}`:''}</td><td class="r">${fmt(bnet(b))}</td><td>${pays}</td><td class="r">${fmt(bnet(b)-pd)}</td></tr>`;}).join('');
   const credits=DB.payments.filter(p=>p.customerId===id&&!p.bookingId);
-  const creditRows=credits.length?`<h3>নামে ক্রেডিট</h3><table class="tc"><tr><th>তারিখ</th><th>মেথড</th><th class="r">টাকা</th></tr>${credits.map(p=>`<tr><td>${dateBn(p.date)}</td><td>${p.method}</td><td class="r green">${fmt(p.amount)}</td></tr>`).join('')}</table>`:'';
+  const creditRows=credits.length?`<h3>নামে ক্রেডিট</h3><table class="tc"><tr><th>তারিখ</th><th>মেথড</th><th class="r">টাকা</th></tr>${credits.map(p=>`<tr><td>${dateBn(p.date)}</td><td>${esc(p.method)}</td><td class="r green">${fmt(p.amount)}</td></tr>`).join('')}</table>`:'';
   const du=totSale-totPaid;
   printShell(c.name,`
-    <div class="rc-row3"><span class="k">মোবাইল</span><span class="v">${c.mobile||'—'}</span><span class="en">Mobile</span></div>
-    <div class="rc-row3"><span class="k">ঠিকানা</span><span class="v">${c.address||'—'}</span><span class="en">Address</span></div>
-    <div class="rc-row3"><span class="k">পাসপোর্ট নম্বর</span><span class="v">${c.passport||'—'}</span><span class="en">Passport No.</span></div>
+    <div class="rc-row3"><span class="k">মোবাইল</span><span class="v">${esc(c.mobile)||'—'}</span><span class="en">Mobile</span></div>
+    <div class="rc-row3"><span class="k">ঠিকানা</span><span class="v">${esc(c.address)||'—'}</span><span class="en">Address</span></div>
+    <div class="rc-row3"><span class="k">পাসপোর্ট নম্বর</span><span class="v">${esc(c.passport)||'—'}</span><span class="en">Passport No.</span></div>
     <div class="rc-row3"><span class="k">পাসপোর্ট ইস্যু</span><span class="v">${c.issue?dateBn(c.issue):'—'}</span><span class="en">Passport Issue</span></div>
     <div class="rc-row3"><span class="k">পাসপোর্ট এক্সপায়ার</span><span class="v">${c.expire?dateBn(c.expire):'—'}</span><span class="en">Passport Expiry</span></div>
     <h3>বুকিং ও পেমেন্ট</h3>
@@ -1965,13 +1997,13 @@ function printSupplier(id){
     const bill=t.kind==='bill'?+t.amount:0, pay=t.kind==='pay'?+t.amount:0;
     run+=bill-pay;
     let ref=t.kind==='bill'?(t.bookingId&&book(t.bookingId).no?'#'+book(t.bookingId).no:'বিল'):('পেমেন্ট'+(t.method?' · '+t.method:''));
-    if(t.note)ref+=' · '+esc(t.note);
-    return `<tr><td>${dateBn(t.date)}</td><td>${ref}</td><td class="r">${bill?fmt(bill):'—'}</td><td class="r green">${pay?fmt(pay):'—'}</td><td class="r">${fmt(run)}</td></tr>`;
+    if(t.note)ref+=' · '+t.note;
+    return `<tr><td>${dateBn(t.date)}</td><td>${esc(ref)}</td><td class="r">${bill?fmt(bill):'—'}</td><td class="r green">${pay?fmt(pay):'—'}</td><td class="r">${fmt(run)}</td></tr>`;
   }).join('')||'<tr><td colspan="5">কোনো লেনদেন নেই</td></tr>';
   const totBill=suppBillTotal(id),totPay=suppPayTotal(id),bal=totBill-totPay;
   printShell(s.name+' — স্টেটমেন্ট',`
-    <div class="rc-row3"><span class="k">মোবাইল</span><span class="v">${s.mobile||'—'}</span><span class="en">Mobile</span></div>
-    ${s.note?`<div class="rc-row3"><span class="k">নোট</span><span class="v">${s.note}</span><span class="en">Note</span></div>`:''}
+    <div class="rc-row3"><span class="k">মোবাইল</span><span class="v">${esc(s.mobile)||'—'}</span><span class="en">Mobile</span></div>
+    ${s.note?`<div class="rc-row3"><span class="k">নোট</span><span class="v">${esc(s.note)}</span><span class="en">Note</span></div>`:''}
     <h3>লেনদেন বিবরণ</h3>
     <table class="tc"><tr><th>তারিখ</th><th>বিবরণ</th><th class="r">বিল</th><th class="r">পেমেন্ট</th><th class="r">ব্যালেন্স</th></tr>${rows}</table>
     <div class="po-sum">
@@ -1986,7 +2018,7 @@ function printSuppliersSummary(){
   let tb=0,tp=0;
   const rows=list.map(s=>{
     const bill=suppBillTotal(s.id),pay=suppPayTotal(s.id),bal=bill-pay;tb+=bill;tp+=pay;
-    return `<tr><td>${s.name}</td><td class="r">${fmt(bill)}</td><td class="r green">${fmt(pay)}</td><td class="r ${bal>0?'orange':'green'}">${fmt(Math.abs(bal))}${bal<0?' (অগ্রিম)':''}</td></tr>`;
+    return `<tr><td>${esc(s.name)}</td><td class="r">${fmt(bill)}</td><td class="r green">${fmt(pay)}</td><td class="r ${bal>0?'orange':'green'}">${fmt(Math.abs(bal))}${bal<0?' (অগ্রিম)':''}</td></tr>`;
   }).join('')||'<tr><td colspan="4">কোনো সাপ্লায়ার নেই</td></tr>';
   const tbal=tb-tp;
   printShell('সব সাপ্লায়ার সামারি',`
@@ -2002,7 +2034,7 @@ function printPackage(id){
   const lines=pkgLines(k).map(x=>`<div class="rc-row3"><span class="k">${x[0]}</span><span class="v">${esc(x[1])}</span><span class="en">${enMap[x[0]]||''}</span></div>`).join('');
   printShell('প্যাকেজ কোটেশন',`
     <div class="rc-bigname">${esc(k.name)}</div>
-    <div class="rc-row3"><span class="k">ধরন</span><span class="v">${k.cat}</span><span class="en">Type</span></div>
+    <div class="rc-row3"><span class="k">ধরন</span><span class="v">${esc(k.cat)}</span><span class="en">Type</span></div>
     ${lines}
     ${k.price?`<div class="rc-amount"><div class="l">প্যাকেজ মূল্য (জনপ্রতি)</div><div class="n">${fmt(k.price)}</div></div>`:''}
     ${k.terms?`<h3>শর্তাবলী</h3><div class="rc-desc">${esc(k.terms)}</div>`:''}
@@ -2041,7 +2073,7 @@ function printPackagePax(id,withMoney){
     </div>`:`
     <div class="po-sum"><div><div class="l">মোট যাত্রী</div><div class="v">${toBn(tPax)} জন</div></div></div>`;
   printShell(k.name+' — '+title,`
-    <div class="rc-row3"><span class="k">প্যাকেজ</span><span class="v">${esc(k.name)} (${k.cat})</span><span class="en">Package</span></div>
+    <div class="rc-row3"><span class="k">প্যাকেজ</span><span class="v">${esc(k.name)} (${esc(k.cat)})</span><span class="en">Package</span></div>
     <h3>যাত্রী বিবরণ (${toBn(bks.length)} বুকিং)</h3>
     <div class="scroll-hint">← সোয়াইপ করুন →</div>
     <div class="tbl-scroll">
